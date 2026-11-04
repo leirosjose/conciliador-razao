@@ -12,6 +12,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from app.apresentacao import markdown_seguro, sem_link_automatico
+from tests.helpers import chaves_da_sessao
 from tests.test_parser_limpeza import _xls
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -144,7 +145,7 @@ def test_guarda_o_caractere_nao_vaza_pra_chave_nem_pro_nome_entregue(monkeypatch
     dados = _hostil(tmp_path, nome="SILVA & CIA FICTICIA <LTDA>", numero="www.num9.invalid")
     entregues = _botoes_de_baixar(monkeypatch)
     at = _tela(monkeypatch, [("a&b www.exemplo.invalid.xls", dados), ("c@d.invalid (1).xls", dados)])
-    chaves = [str(k) for k in at.session_state.filtered_state] + [str(getattr(w, "key", "")) for w in list(at.button) + list(at.selectbox) + list(at.get("download_button"))]
+    chaves = [str(k) for k in chaves_da_sessao(at)] + [str(getattr(w, "key", "")) for w in list(at.button) + list(at.selectbox) + list(at.get("download_button"))]
     assert chaves and [k for k in chaves if WJ in k] == []
     assert any("a&b www.exemplo.invalid.xls" in k for k in chaves)
     opcoes = [o for s in at.selectbox for o in s.options]

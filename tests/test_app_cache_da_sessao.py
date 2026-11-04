@@ -17,6 +17,7 @@ from streamlit.testing.v1 import AppTest
 import app.main as main
 import relatorio
 from app.pipeline import processar_excel
+from tests.helpers import chaves_da_sessao
 
 RAIZ = Path(__file__).resolve().parents[1]
 FIX = RAIZ / "tests/fixtures"
@@ -164,16 +165,16 @@ def test_tela_tira_b_e_esvazia_lote_sem_deixar_cache(monkeypatch):
     at.file_uploader[0].set_value(uploads).run()
     assert len(excels) == 2
     at.file_uploader[0].set_value(uploads[:1]).run()
-    assert "upload::excel::B.xls" not in at.session_state.filtered_state
-    assert "exportacao::zip" not in at.session_state.filtered_state
+    assert "upload::excel::B.xls" not in chaves_da_sessao(at)
+    assert "exportacao::zip" not in chaves_da_sessao(at)
     assert len(excels) == 2
     at.file_uploader[0].set_value(uploads).run()
     assert len(excels) == 3
     at.run()
     assert len(excels) == 3
     at.file_uploader[0].set_value([]).run()
-    assert not any(k.startswith("upload::excel::") for k in at.session_state.filtered_state)
-    assert "exportacao::zip" not in at.session_state.filtered_state
+    assert not any(k.startswith("upload::excel::") for k in chaves_da_sessao(at))
+    assert "exportacao::zip" not in chaves_da_sessao(at)
     assert len(at.get("download_button")) == 0
     at.file_uploader[0].set_value(uploads[:1]).run()
     assert len(excels) == 4 and len(at.exception) == 0

@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from tests.helpers import identidade_das_linhas
+from tests.helpers import chaves_da_sessao, identidade_das_linhas
 
 MAIN = Path(__file__).parent.parent / "app" / "main.py"
 SINTETICA = Path(__file__).parent / "fixtures" / "sintetica_integra.xls"
@@ -145,7 +145,7 @@ def test_estado_e_por_arquivo_e_conta():
     at = _tela()
     at.selectbox[0].select_index(0).run()
     next(b for b in at.button if b.label == "Aplicar").click().run()
-    chaves = [k for k in at.session_state.filtered_state if k.startswith("aloc::")]
+    chaves = [k for k in chaves_da_sessao(at) if k.startswith("aloc::")]
     assert len(chaves) == 1
     assert chaves[0].startswith("aloc::sintetica_integra.xls::")
     assert chaves[0].endswith("::7777")                 # codigo da conta sintetica
@@ -177,7 +177,7 @@ def tela_com_sugestao(monkeypatch):
 
 
 def _alocacoes(at):
-    chave = next(k for k in at.session_state.filtered_state
+    chave = next(k for k in chaves_da_sessao(at)
                  if k.startswith("aloc::"))
     return at.session_state[chave]
 
@@ -330,7 +330,7 @@ def test_cada_caixinha_do_balde_tem_key_estavel_por_item():
     # a key nao pode depender da POSICAO: rerodar a mesma tela devolve as mesmas
     assert [e.proto.id.split("-", 2)[2] for e in _caixinhas_do_balde(_tela())] == chaves
     # e cada uma tem estado PROPRIO no servidor -- e ele que sobrevive ao rerun
-    assert set(chaves) <= set(at.session_state.filtered_state)
+    assert set(chaves) <= set(chaves_da_sessao(at))
 
 
 def test_expansao_sobrevive_ao_rerun():

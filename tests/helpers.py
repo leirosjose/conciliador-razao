@@ -171,3 +171,15 @@ def invariante_de_lugar(res) -> None:
         for l in nf.pagamentos + nf.retencoes + nf.baixas:
             assert l.credito == 0, (f"quitacao em credito na NF {nf.numero}: "
                                     f"lote {l.numero}")
+
+
+def chaves_da_sessao(at) -> list[str]:
+    """As chaves que o app gravou na sessao do AppTest (`filtered_state`: sem as internas do Streamlit).
+
+    1.58.0: `at.session_state` e o SafeSessionState, que so expoe essas chaves em `.filtered_state`.
+    1.66.1: `at.session_state` virou um Mapping cujo `keys()` devolve o mesmo `filtered_state`, e
+    `.filtered_state` nao existe mais (vira busca de chave -> AttributeError)."""
+    estado = at.session_state
+    if hasattr(type(estado), "keys"):
+        return list(estado.keys())
+    return list(estado.filtered_state)

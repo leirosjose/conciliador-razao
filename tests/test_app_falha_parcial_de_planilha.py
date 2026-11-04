@@ -12,6 +12,7 @@ from streamlit.testing.v1 import AppTest
 from app.main import _downloads_do_lote, _EntradaLote
 from app.pipeline import processar_excel
 from relatorio import zip_relatorios
+from tests.helpers import chaves_da_sessao
 
 RAIZ = Path(__file__).parent.parent
 MAIN = RAIZ / "app" / "main.py"
@@ -255,7 +256,7 @@ def test_desfazer_com_erro_mostra_a_frase_logo_abaixo_do_titulo_das_decisoes(mon
     at.selectbox[0].select_index(0).run()
     next(b for b in at.button if b.label == "Aplicar").click().run()
     assert any("Decisões desta sessão (1)" in m.value for m in at.markdown)
-    chave = next(k for k in at.session_state.filtered_state if "::" in k and isinstance(at.session_state[k], list)
+    chave = next(k for k in chaves_da_sessao(at) if "::" in k and isinstance(at.session_state[k], list)
                  and at.session_state[k] and type(at.session_state[k][0]).__name__ == "AlocacaoManual")
     at.session_state[chave] = tuple(at.session_state[chave])               # `del` numa tupla levanta TypeError no clique
     next(b for b in at.button if b.label == "Desfazer").click().run()
