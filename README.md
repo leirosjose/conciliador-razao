@@ -4,7 +4,7 @@ Conferência da razão de fornecedores exportada do Domínio: nota a nota, contr
 
 [![CI](https://github.com/leirosjose/conciliador-razao/actions/workflows/ci.yml/badge.svg)](https://github.com/leirosjose/conciliador-razao/actions/workflows/ci.yml)
 ![Python 3.11 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.13-3776AB?logo=python&logoColor=white)
-![Streamlit 1.58](https://img.shields.io/badge/Streamlit-1.58-FF4B4B?logo=streamlit&logoColor=white)
+![Streamlit 1.66.1](https://img.shields.io/badge/Streamlit-1.66.1-FF4B4B?logo=streamlit&logoColor=white)
 ![Docker](https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white)
 
 ![Tela com a razão de exemplo carregada](docs/tela_exemplo.png)
