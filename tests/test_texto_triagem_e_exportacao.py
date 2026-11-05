@@ -12,6 +12,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from app.apresentacao import FraseAcimaDoLimite, triagem_linhas
+from tests.helpers import escolhe_no_seletor
 from tests.test_app_pagina_cortada import INTEGRA, _tela, xlsx_de_n_contas
 
 FIX = INTEGRA.parent
@@ -218,8 +219,8 @@ def test_navegador_ancora_resumo_alturas_e_janela(navegador_triagem,tmp_path,tem
         medidas['ancora']={'rolagem':rolagem,'execucoes_antes':n,'execucoes_depois':n}
         enviar([('doze.xlsx',xlsx_de_n_contas(12))])
         assert page.locator('a[href="#conta-0-10"]').count()==0
-        page.get_by_role('combobox',name='Contas na tela').click()
-        page.get_by_role('option',name='Contas 11 a 12 de 12 deste arquivo',exact=True).click();assenta()
+        escolhe_no_seletor(page,page.get_by_role('combobox',name='Contas na tela'),
+                           page.get_by_role('option',name='Contas 11 a 12 de 12 deste arquivo',exact=True));assenta()
         expect(page.locator('#titulo-conta-0-10')).to_have_count(1)
         assert page.locator('a[href="#conta-0-0"]').count()==0
         expect(page.locator('table.triagem a[href="#conta-0-10"]')).to_have_count(2)

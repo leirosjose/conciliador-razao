@@ -14,6 +14,7 @@ from app.pipeline import processar_excel
 from core import alocacao
 from core.modelo import ComposicaoItem, Origem
 from parser.excel import ErroLeituraExcel, ExcelParser
+from tests.helpers import escolhe_no_seletor
 
 RAIZ = Path(__file__).resolve().parents[1]
 FIXTURES = RAIZ / 'tests/fixtures'
@@ -187,14 +188,14 @@ def test_chromium_titulo_localizacao_motivo_e_aplicar(pagina_texto, nome, rotulo
     debito.locator('summary').click(); expect(debito).to_have_attribute('open','')
     expect(debito).to_contain_text('TARIFA ADMINISTRATIVA SEM PADRAO CONHECIDO')
     seletor = debito.locator('[data-testid="stSelectbox"] input')
-    seletor.click(); page.get_by_role('option',name='NF 3333',exact=False).first.click()
+    escolhe_no_seletor(page, seletor, page.get_by_role('option',name='NF 3333',exact=False).first)
     debito.get_by_role('button',name='Aplicar',exact=True).click()
     expect(page.get_by_text('NF 3333: 1 quitação alocada à mão',exact=False)).to_be_visible()
     # A frase exige uma declaracao fora; estorno fica disponivel.
     estorno = page.locator('details').filter(
         has=page.locator('summary').filter(has_text='Estorno sem a operação correspondente')).last
-    estorno.locator('[data-testid="stSelectbox"] input').click()
-    page.get_by_role('option').filter(has_text='não pertence').first.click()
+    escolhe_no_seletor(page, estorno.locator('[data-testid="stSelectbox"] input'),
+                       page.get_by_role('option').filter(has_text='não pertence').first)
     campo = estorno.locator('[data-testid="stTextInput"] input')
     campo.fill('justificativa sintetica do cabecalho')
     estorno.get_by_role('button',name='Aplicar',exact=True).click()

@@ -5,6 +5,7 @@ import time
 
 import pytest
 
+from tests.helpers import escolhe_no_seletor
 from tests.test_app_pagina_cortada import xlsx_de_n_contas
 from tests.test_texto_triagem_e_exportacao import navegador_triagem
 
@@ -56,11 +57,11 @@ def test_ancora_nao_pula_apos_janela_ou_aba(navegador_triagem,tmp_path,tema,n,po
         if n>10:
             seletor=page.get_by_role('combobox',name='Contas na tela')
             execucao=int(foto(page)['execucoes'])
-            seletor.click();page.get_by_role('option',name=f'Contas 11 a {min(20,n)} de {n} deste arquivo',exact=True).click()
+            escolhe_no_seletor(page,seletor,page.get_by_role('option',name=f'Contas 11 a {min(20,n)} de {n} deste arquivo',exact=True))
             expect(page.get_by_role('heading',name=re.compile(r'Conta 8011\b'))).to_be_visible(timeout=60000)
             expect(page.locator('table.triagem a[href="#conta-0-0"]')).to_have_count(0);assenta(page,execucao+1)
             execucao=int(foto(page)['execucoes'])
-            seletor.click();page.get_by_role('option',name=f'Contas 1 a 10 de {n} deste arquivo',exact=True).click()
+            escolhe_no_seletor(page,seletor,page.get_by_role('option',name=f'Contas 1 a 10 de {n} deste arquivo',exact=True))
             expect(page.get_by_role('heading',name=re.compile(r'Conta 8001\b'))).to_be_visible(timeout=60000)
             expect(page.locator('table.triagem a[href="#conta-0-0"]')).to_have_count(2);assenta(page,execucao+1)
     try:

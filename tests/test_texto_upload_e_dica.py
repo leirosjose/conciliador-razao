@@ -14,6 +14,8 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from tests.helpers import escolhe_no_seletor
+
 RAIZ = Path(__file__).parent.parent
 INTEGRA = RAIZ / "tests/fixtures/sintetica_integra.xls"
 
@@ -119,8 +121,7 @@ def test_dica_invisivel_e_aplicar_sem_enter(pagina_texto, tmp_path):
     expect(detalhe).to_have_attribute('open', '')
     caixa = detalhe.locator('[data-testid="stSelectbox"]')
     expect(caixa.locator('input')).to_be_visible()
-    caixa.locator('input').click()
-    page.get_by_role('option').filter(has_text='não pertence').first.click()
+    escolhe_no_seletor(page, caixa.locator('input'), page.get_by_role('option').filter(has_text='não pertence').first)
     campo = page.locator('[data-testid="stTextInput"] input:visible').first
     campo.fill("justificativa sintetica do upload")
     dica = page.locator('[data-testid="InputInstructions"]')

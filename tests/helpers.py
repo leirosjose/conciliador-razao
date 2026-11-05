@@ -183,3 +183,24 @@ def chaves_da_sessao(at) -> list[str]:
     if hasattr(type(estado), "keys"):
         return list(estado.keys())
     return list(estado.filtered_state)
+
+
+def escolhe_no_seletor(page, seletor, opcao) -> None:
+    """Escolhe `opcao` (Locator da opcao) no st.selectbox `seletor` (o campo role=combobox) como uma pessoa:
+    espera o app parar de rodar, leva o mouse ao meio do campo e clica, depois ao meio da opcao e clica.
+
+    Streamlit 1.66.1 (selectbox = ComboBox do react-aria): o clique que chega com o app ainda rodando
+    (ex.: logo depois de abrir o expander) nao abre a lista, e o Locator.click do Playwright no campo
+    "Contas na tela" nao abre a lista nem com o app parado; o mouse no meio do campo abre."""
+    def mouse_no_meio(alvo):
+        alvo.scroll_into_view_if_needed()
+        caixa = alvo.bounding_box()
+        page.mouse.move(caixa["x"] + caixa["width"] / 2, caixa["y"] + caixa["height"] / 2)
+        page.mouse.down()
+        page.mouse.up()
+
+    page.wait_for_timeout(300)
+    page.locator('[data-testid="stStatusWidget"]').wait_for(state="hidden", timeout=60_000)
+    mouse_no_meio(seletor)
+    opcao.wait_for(state="visible")
+    mouse_no_meio(opcao)

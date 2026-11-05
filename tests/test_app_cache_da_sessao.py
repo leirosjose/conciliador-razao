@@ -17,7 +17,7 @@ from streamlit.testing.v1 import AppTest
 import app.main as main
 import relatorio
 from app.pipeline import processar_excel
-from tests.helpers import chaves_da_sessao
+from tests.helpers import chaves_da_sessao, escolhe_no_seletor
 
 RAIZ = Path(__file__).resolve().parents[1]
 FIX = RAIZ / "tests/fixtures"
@@ -339,8 +339,8 @@ def test_navegador_download_apos_aplicar_e_desfazer(navegador_cache, tmp_path, t
             has_text="Estorno sem a operação correspondente")).last
         detalhe.locator("summary").click()
         expect(detalhe).to_have_attribute("open", "")
-        detalhe.locator('[data-testid="stSelectbox"] input').click()
-        page.get_by_role("option").filter(has_text="não pertence").first.click()
+        escolhe_no_seletor(page, detalhe.locator('[data-testid="stSelectbox"] input'),
+                           page.get_by_role("option").filter(has_text="não pertence").first)
         page.locator('[data-testid="stTextInput"] input:visible').first.fill("decisao sintetica da sessao")
         page.get_by_role("button", name="Aplicar", exact=True).filter(visible=True).first.click()
         expect(page.get_by_role("button", name="Desfazer", exact=True)).to_have_count(1)
