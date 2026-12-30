@@ -8,7 +8,7 @@ pandas==3.0.3       # tabela da tela (app/main.py)
 # Transitivas binarias do streamlit, pinadas: versao nova do pyarrow ja derrubou
 # o AppTest com SIGSEGV; este e o combo testado.
 numpy==2.4.6
-pyarrow==24.0.0
+pyarrow==26.0.1
 pillow==13.0.0
 # Transitivas do streamlit pinadas por reprodutibilidade
 anyio==4.14.2
